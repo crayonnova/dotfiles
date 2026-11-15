@@ -54,6 +54,7 @@
         # handbrake - TODO: ffmpeg error
         blanket
         gnome-sound-recorder
+        rustdesk
       ]
     );
 
@@ -71,6 +72,11 @@
 
     programs.qutebrowser = {
       enable = config.myconfig.features.software;
+    };
+
+    programs.obs-studio = {
+      enable = config.myconfig.features.software;
+      plugins = [ pkgs.obs-studio-plugins.obs-backgroundremoval ];
     };
 
     programs.vesktop = {

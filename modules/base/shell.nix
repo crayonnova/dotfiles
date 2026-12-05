@@ -101,7 +101,7 @@
     lpkgs = "bash ${config.home.homeDirectory}/dotfiles/scripts/hm-outdated.sh";
 
     # Home-manager
-    hh = "home-manager switch --flake .";
+    hh = "nh home switch .";
     hhr = "home-manager switch --flake . && gnome-session-quit --logout";
 
     #NixOS configuration

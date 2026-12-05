@@ -135,6 +135,7 @@
       lightpanda
       whois
       graphify
+      herdr-desktop
     ];
 
     home.sessionVariables = {

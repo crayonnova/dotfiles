@@ -1,6 +1,6 @@
 return {
   "nickjvandyke/opencode.nvim",
-  version = "*", -- Latest stable release
+  -- Tracks main for OpenCode v2 support (v1.x tags only support OpenCode v1)
   dependencies = {
     {
       -- `snacks.nvim` integration is recommended, but optional
@@ -35,7 +35,7 @@ return {
   config = function()
     local ok_snacks_terminal, snacks_terminal = pcall(require, "snacks.terminal")
 
-    local opencode_cmd = "opencode --port"
+    local opencode_cmd = "opencode" -- v2 discovers the background service; --port is gone
 
     ---@type snacks.terminal.Opts
     local snacks_terminal_opts = {
@@ -72,7 +72,7 @@ return {
 
     vim.o.autoread = true -- Required for `opts.events.reload`
 
-    vim.keymap.set({ "n", "x" }, "<leader>oa", function() require("opencode").ask("@this: ", { submit = true }) end, { desc = "Ask opencode…" })
+    vim.keymap.set({ "n", "x" }, "<leader>oa", function() require("opencode").ask("@this: ") end, { desc = "Ask opencode…" })
     vim.keymap.set({ "n", "x" }, "<leader>ox", function() require("opencode").select() end,                             { desc = "Execute opencode action…" })
     if ok_snacks_terminal then
       vim.keymap.set({ "n", "t" }, "<leader>o.", function() snacks_terminal.toggle(opencode_cmd, snacks_terminal_opts) end, { desc = "Toggle opencode" })
@@ -80,8 +80,6 @@ return {
 
     vim.keymap.set({ "n", "x" }, "go",  function() return require("opencode").operator("@this ") end,        { desc = "Add range to opencode", expr = true })
     vim.keymap.set("n",          "goo", function() return require("opencode").operator("@this ") .. "_" end, { desc = "Add line to opencode", expr = true })
-
-    vim.keymap.set("n", "<leader>ou", function() require("opencode").command("session.half.page.up") end,   { desc = "Scroll opencode up" })
-    vim.keymap.set("n", "<leader>od", function() require("opencode").command("session.half.page.down") end, { desc = "Scroll opencode down" })
+    -- <leader>ou/od scroll keymaps removed: OpenCode v2 dropped the /tui/* control endpoints
   end,
 }

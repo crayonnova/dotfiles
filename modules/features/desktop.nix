@@ -55,6 +55,8 @@
         blanket
         gnome-sound-recorder
         rustdesk
+        handy
+        wtype
       ]
     );
 
@@ -67,10 +69,6 @@
     ];
 
     programs.brave = {
-      enable = config.myconfig.features.software;
-    };
-
-    programs.qutebrowser = {
       enable = config.myconfig.features.software;
     };
 

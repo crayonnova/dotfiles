@@ -3,11 +3,16 @@
     "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"
   },
   "model": "opus",
+  "statusLine": {
+    "type": "command",
+    "command": "bash \"/home/nova/.claude/plugins/cache/ponytail/ponytail/4.7.0/hooks/ponytail-statusline.sh\""
+  },
   "enabledPlugins": {
     "lua-lsp@claude-plugins-official": true,
     "understand-anything@understand-anything": true,
     "typesafe@typesafe-ai": true,
-    "ponytail@ponytail": true
+    "ponytail@ponytail": true,
+    "rust-analyzer-lsp@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "understand-anything": {

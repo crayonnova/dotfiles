@@ -15,7 +15,7 @@ in
     ./modules/base/shell.nix
     ./modules/base/cli-tools.nix
     ./modules/features/dev-tools.nix
-    ./modules/features/little-coder.nix
+    ./modules/features/coding-agents.nix
     # ./modules/features/ollama.nix
     ./modules/features/desktop.nix
     ./modules/features/fonts.nix
@@ -49,6 +49,7 @@ in
       hyprland = mkEnableOption "Hyprland config (compositor itself comes from NixOS)";
       software = mkEnableOption "optional end-user applications";
       fonts = mkEnableOption "font packages";
+      codingAgents = mkEnableOption "AI coding agents and LLM tooling";
     };
 
     system = {

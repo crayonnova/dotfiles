@@ -28,7 +28,6 @@
 
       nixd
       biome
-      # aider-chat-full
       # System Utilities
       fastfetch
       fzf

@@ -29,11 +29,12 @@ stow/               # Raw dotfiles, mirroring ~/ paths for Home Manager symlinks
 |---|---|
 | `desktop` | Wayland/Niri, terminals, Noctalia bar, WezTerm, cursor |
 | `devtools` | Dev language toolchains + LSPs |
-| `software` | Spotify, Chrome, Obsidian, Brave, Discord, Steam, OpenCode, claude-code |
+| `software` | Spotify, Chrome, Obsidian, Brave, Discord, Steam |
+| `codingAgents` | claude-code, OpenCode, fabric-ai, ollama, graphify, `ocd`/`kilo` aliases |
 | `fonts` | JetBrains Mono Nerd, Cascadia Code, Inter, Noto |
 | `hyprland` | Hyprland config symlink (the compositor itself comes from NixOS) |
 
-`profiles/desktop.nix` sets all four to `true`. `profiles/cli-dev.nix` sets only `devtools` and `fonts`.
+`profiles/desktop.nix` sets all of them to `true`. `profiles/cli-dev.nix` sets only `devtools`, `fonts` and `codingAgents`.
 
 ## Module map
 
@@ -45,6 +46,7 @@ modules/base/
 modules/features/
   desktop.nix      # WezTerm; optional software packages (Spotify, browsers, etc.)
   dev-tools.nix    # Dev tools
+  coding-agents.nix # AI coding agents (claude-code, opencode, fabric, ollama, graphify)
   fonts.nix        # Font packages
   noctalia.nix     # Noctalia bar (noctalia-flake homeModule + stow/noctalia symlink)
 modules/system/

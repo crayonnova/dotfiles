@@ -109,7 +109,6 @@
     seflake = "cd /etc/nixos && sudoedit /etc/nixos/flake.nix";
     osbuild = "cd /etc/nixos && sudo nixos-rebuild switch --flake .";
 
-    kilo = "npx -y --package @kilocode/cli@7.1.2 kilo";
     nvim-fresh = "rm -rf ~/.local/share/nvim/lazy ~/.local/share/nvim/site ~/.cache/nvim && nvim";
 
     # projects
@@ -118,6 +117,5 @@
     # monkeytype
     monkeytype = "smassh";
 
-    ocd = "claude --dangerously-skip-permissions";
   };
 }

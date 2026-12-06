@@ -101,10 +101,6 @@
       enable = true;
     };
 
-    programs.fabric-ai = {
-      enable = true;
-      enableBashIntegration = true;
-    };
 
     programs.dbeaver.enable = true;
 
@@ -126,7 +122,6 @@
 
     home.packages = with pkgs; [
       vscode-extensions.vadimcn.vscode-lldb
-      ollama-vulkan
       awscli2
       cloudflared
       navi
@@ -134,7 +129,6 @@
       nix-output-monitor
       lightpanda
       whois
-      graphify
       herdr-desktop
     ];
 

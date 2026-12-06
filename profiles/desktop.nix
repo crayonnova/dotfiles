@@ -6,5 +6,6 @@
     hyprland = true;
     software = true;
     fonts = true;
+    codingAgents = true;
   };
 }

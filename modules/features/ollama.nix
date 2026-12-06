@@ -33,7 +33,7 @@ let
   '';
 in
 {
-  config = lib.mkIf config.myconfig.features.devtools {
+  config = lib.mkIf config.myconfig.features.codingAgents {
     services.ollama = {
       enable = true;
       environmentVariables.OLLAMA_CONTEXT_LENGTH = "32768";

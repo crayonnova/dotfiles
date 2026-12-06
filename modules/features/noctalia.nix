@@ -27,5 +27,10 @@
       source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/stow/noctalia/.config/noctalia";
       recursive = true;
     };
+
+    # GUI settings menu writes overrides here (not ~/.config). Noctalia writes
+    # through symlinks, so GUI edits land directly in the repo.
+    home.file.".local/state/noctalia/settings.toml".source =
+      config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/stow/noctalia/.local/state/noctalia/settings.toml";
   };
 }

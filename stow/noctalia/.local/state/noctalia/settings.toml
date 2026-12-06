@@ -87,11 +87,23 @@ order = [ "main" ]
         opacity = 1.0
         padding = 6.0
 
-[control_center.calendar]
-show_events_card = false
+[battery.device."/org/freedesktop/UPower/devices/headset_dev_AC_80_0A_D7_2B_47"]
+warning_threshold = 25
 
-[desktop_widgets]
-enabled = false
+[bluetooth]
+connect_when_enabled = true
+connection_notifications = true
+
+[calendar]
+enabled = true
+
+[control_center]
+show_avatar_border = false
+show_session_button = false
+sidebar_section = "full"
+
+    [control_center.calendar]
+    show_events_card = false
 
 [dock]
 icon_size = 27
@@ -109,9 +121,13 @@ transition = [ "zoom" ]
 transition_duration = 800
 
 [lockscreen_widgets]
-enabled = false
 schema_version = 2
-widget_order = [ "lockscreen-login-box@DP-2", "lockscreen-login-box@DP-1", "lockscreen-login-box@eDP-1" ]
+widget_order = [
+    "lockscreen-login-box@DP-2",
+    "lockscreen-login-box@DP-1",
+    "lockscreen-login-box@eDP-1",
+    "lockscreen-widget-0000000000000001"
+]
 
     [lockscreen_widgets.grid]
     cell_size = 16
@@ -121,8 +137,8 @@ widget_order = [ "lockscreen-login-box@DP-2", "lockscreen-login-box@DP-1", "lock
     [lockscreen_widgets.widget."lockscreen-login-box@DP-1"]
     box_height = 196.0
     box_width = 720.0
-    cx = 1564.0001220703125
-    cy = 1190.0
+    cx = 1563.5
+    cy = 1102.5
     output = "DP-1"
     placement_height = 1309.0
     placement_width = 3127.0
@@ -205,9 +221,32 @@ widget_order = [ "lockscreen-login-box@DP-2", "lockscreen-login-box@DP-1", "lock
         show_unlock_hint = true
         show_weather = true
 
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000001]
+    box_height = 128.0
+    box_width = 432.0
+    cx = 1563.5
+    cy = 206.5
+    output = "DP-1"
+    placement_height = 1309.0
+    placement_width = 3127.0
+    rotation = 0.0
+    type = "clock"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000001.settings]
+        background = false
+        background_opacity = 0.17999999999999999
+        clock_style = "digital"
+        color = "primary"
+        font_family = ""
+        shadow = false
+
 [nightlight]
+enabled = false
 force = true
 temperature_day = 4900
+
+[notification]
+colorize_icons = true
 
 [plugins]
 auto_update = "official"
@@ -229,9 +268,11 @@ enabled = [ "levi/warp", "noctalia/timer", "nova/desktop-context-menu" ]
     name = "mine"
 
 [shell]
+app_icon_color = "primary"
 external_ip_enabled = true
 launch_apps_as_systemd_services = true
-password_style = "random"
+niri_overview_type_to_launch_enabled = true
+panel_anchor_bar = "main"
 polkit_agent = true
 screen_time_enabled = true
 
@@ -239,21 +280,48 @@ screen_time_enabled = true
     enabled = false
     speed = 0.10000000149011612
 
+    [shell.launcher]
+    category_icons_only = true
+    layout = "simple"
+    show_app_actions = true
+
+        [shell.launcher.providers.emoji]
+        global = true
+
+        [shell.launcher.providers.panels]
+        global = true
+
+        [shell.launcher.providers.session]
+        global = true
+
+        [shell.launcher.providers.wallpaper]
+        global = true
+
+        [shell.launcher.providers.windows]
+        global = true
+
     [shell.panel]
-    floating_layer = "top"
+    borders = false
+    floating_layer = "overlay"
     open_near_click_control_center = true
     open_near_click_wallpaper = true
+    session_placement = "floating"
     session_position = "center"
-    wallpaper_placement = "centered"
+    transparency_mode = "soft"
+    wallpaper_placement = "floating"
 
     [shell.screenshot]
     annotate = true
+
+    [shell.shadow]
+    alpha = 0.0
 
 [theme]
 builtin = "Tokyo-Night"
 community_palette = "Oxocarbon"
 mode = "dark"
-source = "wallpaper"
+pure_black_dark = true
+source = "builtin"
 wallpaper_scheme = "m3-content"
 
 [wallpaper.default]

@@ -47,6 +47,16 @@ in
       ocd = "claude --dangerously-skip-permissions";
     };
 
+    programs.antigravity-cli = {
+      enable = true;
+      permissions = {
+        allow = [ "command(git)" ];
+        deny = [ "command(rm -rf)" ];
+        ask = [ "command(*)" ];
+      };
+      mutableSettings = true;
+    };
+
     # programs.little-coder = {
     #   enable = false;
     #   defaultModel = "ollama/qwen3.5";

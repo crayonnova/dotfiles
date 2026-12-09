@@ -524,7 +524,7 @@ binds {
     Mod+Shift+Space hotkey-overlay-title="Search Nix/Home packages" { spawn-sh "bash \"$HOME/dotfiles/scripts/fuzzel-home-search.sh\""; }
     Mod+Return hotkey-overlay-title="Run a command in a disposable terminal" { spawn-sh "bash \"$HOME/dotfiles/scripts/fuzzel-run.sh\""; }
 
-    Super+L hotkey-overlay-title="Lock Screen" { spawn-sh "noctalia msg session lock"; }
+    Super+Shift+L hotkey-overlay-title="Lock Screen" { spawn-sh "noctalia msg session lock"; }
     Super+E hotkey-overlay-title="File Explorer" { spawn-sh "xdg-open \"$HOME\""; }
     // edot is a bash function in ~/.bashrc, not a binary, so it needs an
     // interactive bash (-i) to be defined; -l/sh would hit the non-interactive

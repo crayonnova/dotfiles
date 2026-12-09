@@ -106,6 +106,22 @@
 
     programs.herdr.enable = true;
 
+    # Herdr / herdr-app may rewrite config files atomically via temp file + rename
+    # in the resolved directory. Link straight to the dotfiles copies so writes
+    # don't land in the read-only Nix store.
+    home.activation.herdrConfigLink = lib.hm.dag.entryAfter [ "writeBoundary" "linkGeneration" ] ''
+      run mkdir -p "${config.home.homeDirectory}/.config/herdr" "${config.home.homeDirectory}/.config/herdr-app"
+      run ln -sfn \
+        "${config.home.homeDirectory}/dotfiles/stow/herdr/.config/herdr/config.toml" \
+        "${config.home.homeDirectory}/.config/herdr/config.toml"
+      run ln -sfn \
+        "${config.home.homeDirectory}/dotfiles/stow/herdr/.config/herdr-app/settings.json" \
+        "${config.home.homeDirectory}/.config/herdr-app/settings.json"
+      run ln -sfn \
+        "${config.home.homeDirectory}/dotfiles/stow/herdr/.config/herdr-app/keys.json" \
+        "${config.home.homeDirectory}/.config/herdr-app/keys.json"
+    '';
+
     programs.yazi = {
       enable = true;
       enableBashIntegration = true;

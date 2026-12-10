@@ -1,4 +1,5 @@
 search_mode = "daemon-fuzzy"
+filter_mode = "directory"
 [tmux]
 enabled = true
 width = "80%"

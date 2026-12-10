@@ -2,7 +2,7 @@
   "env": {
     "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"
   },
-  "model": "haiku",
+  "model": "opus",
   "workflowKeywordTriggerEnabled": false,
   "statusLine": {
     "type": "command",
@@ -50,6 +50,7 @@
   "effortLevel": "medium",
   "advisorModel": "opus",
   "awaySummaryEnabled": false,
+  "tui": "fullscreen",
   "voice": {
     "enabled": true,
     "mode": "hold"

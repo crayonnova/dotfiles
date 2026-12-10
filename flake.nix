@@ -32,6 +32,11 @@
       url = "github:crayonnova/little-coder";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Pinned to 26.05: its bun2nix formatter evaluates every system, and nixpkgs 26.11 dropped x86_64-darwin, which breaks evaluation.
+    handy = {
+      url = "github:cjpais/Handy";
+      inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    };
   };
 
   outputs =

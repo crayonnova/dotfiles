@@ -101,7 +101,6 @@
       enable = true;
     };
 
-
     programs.dbeaver.enable = true;
 
     programs.herdr.enable = true;

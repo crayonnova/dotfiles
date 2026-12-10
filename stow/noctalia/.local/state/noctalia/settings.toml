@@ -105,6 +105,9 @@ sidebar_section = "full"
     [control_center.calendar]
     show_events_card = false
 
+    [control_center.media]
+    show_visualizer = false
+
 [dock]
 icon_size = 27
 magnification_scale = 1.2500000037252903

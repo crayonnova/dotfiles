@@ -2,7 +2,8 @@
   "env": {
     "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"
   },
-  "model": "opus",
+  "model": "haiku",
+  "workflowKeywordTriggerEnabled": false,
   "statusLine": {
     "type": "command",
     "command": "bash \"/home/nova/.claude/plugins/cache/ponytail/ponytail/4.7.0/hooks/ponytail-statusline.sh\""
@@ -53,7 +54,10 @@
     "enabled": true,
     "mode": "hold"
   },
+  "timeFormat": "auto",
   "skipDangerousModePermissionPrompt": true,
   "theme": "dark",
+  "idleCompaction": true,
+  "switchModelsOnFlag": true,
   "voiceEnabled": true
 }

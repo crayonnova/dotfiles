@@ -2,10 +2,15 @@
   description = "Home Manager configurations";
 
   # noctalia ships prebuilt binaries; without these the C++ shell builds locally.
+  # handy-computer: prebuilt Handy from upstream CI; only hits with upstream's exact nixpkgs pin (see inputs.handy).
   nixConfig = {
-    extra-substituters = [ "https://noctalia.cachix.org" ];
+    extra-substituters = [
+      "https://noctalia.cachix.org"
+      "https://handy-computer.cachix.org"
+    ];
     extra-trusted-public-keys = [
       "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+      "handy-computer.cachix.org-1:Sihzctn6DC0CJM5QeL+9nBEL3CL8c33m777C+eIv748="
     ];
   };
 
@@ -31,6 +36,12 @@
     little-coder = {
       url = "github:crayonnova/little-coder";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+    # Pinned to upstream's locked nixpkgs (46db2e0) so the handy-computer cachix
+    # cache matches our derivation hash. Newer nixpkgs drops x86_64-darwin, which breaks eval.
+    handy = {
+      url = "github:cjpais/Handy";
+      inputs.nixpkgs.url = "github:NixOS/nixpkgs/46db2e09e1d3f113a13c0d7b81e2f221c63b8ce9";
     };
   };
 

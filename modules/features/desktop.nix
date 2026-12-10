@@ -2,6 +2,7 @@
   lib,
   config,
   pkgs,
+  inputs,
   ...
 }:
 {
@@ -55,9 +56,9 @@
         blanket
         gnome-sound-recorder
         rustdesk
-        handy
         wtype
       ]
+      ++ [ inputs.handy.packages.${pkgs.stdenv.hostPlatform.system}.default ]
     );
 
     nixpkgs.overlays = [

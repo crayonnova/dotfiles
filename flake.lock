@@ -26,6 +26,21 @@
         "type": "github"
       }
     },
+    "crane": {
+      "locked": {
+        "lastModified": 1796168165,
+        "narHash": "sha256-YWX0RjFUUEPLpV0YAtHc9YNWkcR8Y7RDJ97E5Dmo5gE=",
+        "owner": "ipetkov",
+        "repo": "crane",
+        "rev": "5b11710bb76ad7a97764dc630775a89d34d8c019",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ipetkov",
+        "repo": "crane",
+        "type": "github"
+      }
+    },
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": "nixpkgs-lib"
@@ -272,6 +287,22 @@
         "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
       }
     },
+    "nixpkgs_4": {
+      "locked": {
+        "lastModified": 1796541329,
+        "narHash": "sha256-MUOpxIfAgUwK21CCfOOVW5fUuVQZp0NF0aIqd5iCPYA=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "noctalia": {
       "inputs": {
         "nixpkgs": "nixpkgs_3"
@@ -290,6 +321,25 @@
         "type": "github"
       }
     },
+    "opencode-rune": {
+      "inputs": {
+        "crane": "crane",
+        "nixpkgs": "nixpkgs_4"
+      },
+      "locked": {
+        "lastModified": 1796889514,
+        "narHash": "sha256-2e1S/htp0c1i3LCkR9dmiRrdbnR72Xm4gOrUZXek4Io=",
+        "owner": "crayonnova",
+        "repo": "opencode-rune",
+        "rev": "b0c39e4fee42df83e38b170701f97d1d83f49857",
+        "type": "github"
+      },
+      "original": {
+        "owner": "crayonnova",
+        "repo": "opencode-rune",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "handy": "handy",
@@ -298,7 +348,8 @@
         "little-coder": "little-coder",
         "niri": "niri",
         "nixpkgs": "nixpkgs_2",
-        "noctalia": "noctalia"
+        "noctalia": "noctalia",
+        "opencode-rune": "opencode-rune"
       }
     },
     "systems": {

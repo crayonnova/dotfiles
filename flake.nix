@@ -7,10 +7,12 @@
     extra-substituters = [
       "https://noctalia.cachix.org"
       "https://handy-computer.cachix.org"
+      "https://crayonnova.cachix.org"
     ];
     extra-trusted-public-keys = [
       "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
       "handy-computer.cachix.org-1:Sihzctn6DC0CJM5QeL+9nBEL3CL8c33m777C+eIv748="
+      "crayonnova.cachix.org-1:UwQPn5wkMRgL8MQiusH8z9sFyI9SdeA9qQNEygXSUeY="
     ];
   };
 
@@ -43,6 +45,8 @@
       url = "github:cjpais/Handy";
       inputs.nixpkgs.url = "github:NixOS/nixpkgs/46db2e09e1d3f113a13c0d7b81e2f221c63b8ce9";
     };
+    # OpenCode (Rune) desktop. No nixpkgs follows: its crayonnova cachix only hits with its own pin.
+    opencode-rune.url = "github:crayonnova/opencode-rune";
   };
 
   outputs =

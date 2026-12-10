@@ -58,7 +58,10 @@
         rustdesk
         wtype
       ]
-      ++ [ inputs.handy.packages.${pkgs.stdenv.hostPlatform.system}.default ]
+      ++ [
+        inputs.handy.packages.${pkgs.stdenv.hostPlatform.system}.default
+        inputs.opencode-rune.packages.${pkgs.stdenv.hostPlatform.system}.default
+      ]
     );
 
     nixpkgs.overlays = [

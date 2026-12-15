@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>crayonnova / dotfiles: keys and apps</title>
+<meta name="description" content="Cheatsheet for a NixOS and Home Manager desktop: Niri, Hyprland, Neovim, tmux, WezTerm keybindings and installed apps.">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1f5; --panel:#f8f9fb; --ink:#161d2b; --muted:#566074; --line:#d3d9e3;
+  --accent:#2c52c7; --accent-ink:#ffffff; --accent-soft:#dfe7fb;
+  --key-bg:#ffffff; --key-edge:#b9c1d0; --key-ink:#161d2b;
+  --display:"Bricolage Grotesque","Hanken Grotesk",system-ui,sans-serif;
+  --body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#10141d; --panel:#171c28; --ink:#e6eaf3; --muted:#9aa5ba; --line:#283044;
+    --accent:#8fb0ff; --accent-ink:#0d1220; --accent-soft:#222d4d;
+    --key-bg:#232b3d; --key-edge:#0a0d14; --key-ink:#eef2fb;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5.5rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.55 var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:.2em}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:.5rem;background:var(--accent);color:var(--accent-ink);padding:.5rem .8rem;border-radius:6px;z-index:20}
+.skip:focus{left:.5rem}
+
+/* hero */
+header.hero{max-width:74rem;margin:0 auto;padding:clamp(2.5rem,7vw,5.5rem) clamp(1rem,4vw,2.5rem) 2rem;display:grid;gap:2rem 4rem;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:end}
+.hero h1{font:800 clamp(2.6rem,7.2vw,5.6rem)/.92 var(--display);letter-spacing:-.035em;margin:0}
+.hero h1 span{display:block;color:var(--muted);font-weight:500}
+.hero p{margin:0 0 1rem;color:var(--muted);max-width:34rem;font-size:1.05rem}
+.hero p strong{color:var(--ink);font-weight:600}
+.hero .links{display:flex;gap:.6rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.5rem .95rem;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none;font-weight:600;font-size:.92rem}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.primary:hover{color:var(--accent-ink);filter:brightness(1.08)}
+
+/* sticky bar */
+.bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-block:1px solid var(--line)}
+.bar-in{max-width:74rem;margin:0 auto;padding:.7rem clamp(1rem,4vw,2.5rem);display:flex;gap:1rem;align-items:center}
+.search{position:relative;flex:1;max-width:30rem}
+.search input{width:100%;font:500 1rem var(--body);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.62rem 3rem .62rem .9rem}
+.search input::placeholder{color:var(--muted)}
+.search input:focus-visible{outline-offset:1px;border-color:var(--accent)}
+.search kbd{position:absolute;right:.6rem;top:50%;translate:0 -50%;pointer-events:none}
+.count{color:var(--muted);font-size:.88rem;margin-left:auto;white-space:nowrap}
+
+/* layout */
+.shell{max-width:74rem;margin:0 auto;padding:1.75rem clamp(1rem,4vw,2.5rem) 4rem;display:grid;grid-template-columns:12.5rem minmax(0,1fr);gap:2.5rem}
+nav.tools{position:sticky;top:5rem;align-self:start}
+nav.tools h2{font:600 .85rem var(--body);color:var(--muted);margin:0 0 .5rem .75rem}
+nav.tools ul{list-style:none;margin:0 0 1.2rem;padding:0;display:grid;gap:2px}
+nav.tools a{display:flex;justify-content:space-between;gap:.5rem;padding:.42rem .75rem;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:500;border-left:3px solid transparent}
+nav.tools a small{color:var(--muted);font:400 .78rem var(--mono);align-self:center}
+nav.tools a:hover{background:var(--accent-soft)}
+nav.tools a[aria-current=true]{background:var(--accent-soft);border-left-color:var(--accent);font-weight:700}
+
+.tool-head{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:baseline;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--line)}
+.tool-head h2{font:800 clamp(1.9rem,4vw,2.8rem)/1 var(--display);letter-spacing:-.025em;margin:0}
+.tool-head .note{color:var(--muted);margin:0;flex:1 1 16rem}
+.tool-head .src{font:400 .82rem var(--mono);word-break:break-all}
+.groups{columns:20rem;column-gap:1.75rem}
+.group{break-inside:avoid;margin:0 0 1.75rem;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem .5rem}
+.group h3{font:700 1.02rem/1.2 var(--display);margin:0 0 .5rem;letter-spacing:-.005em}
+.binds{margin:0;padding:0;list-style:none}
+.bind{display:grid;grid-template-columns:minmax(0,max-content) minmax(0,1fr);gap:.2rem .9rem;align-items:baseline;padding:.5rem 0;border-top:1px dashed var(--line)}
+.bind:first-child{border-top:0}
+.bind .act{color:var(--ink);font-size:.93rem;line-height:1.4;text-align:right;order:2;grid-column:2}
+.keys{display:flex;flex-wrap:wrap;gap:.25rem;align-items:center;order:1;grid-column:1}
+.plus,.sep{color:var(--muted);font:500 .75rem var(--mono)}
+.sep{font-family:var(--body);font-style:italic;margin-inline:.1rem}
+kbd{display:inline-block;font:500 .78rem/1 var(--mono);color:var(--key-ink);background:var(--key-bg);border:1px solid var(--key-edge);border-bottom-width:3px;border-radius:6px;padding:.28rem .46rem .2rem;white-space:nowrap}
+@media (max-width:30rem){.bind{grid-template-columns:1fr}.bind .act{grid-column:1;order:2;text-align:left}}
+
+.result-tool{margin:0 0 .75rem;font:800 1.5rem var(--display);letter-spacing:-.02em}
+.result-tool a{color:inherit;text-decoration:none}
+.result-tool a:hover{color:var(--accent)}
+.result-tool small{font:400 .8rem var(--body);color:var(--muted);margin-left:.5rem;letter-spacing:0}
+.result-block{margin-bottom:2rem}
+.result-block .groups{columns:auto;column-count:1}
+.result-block .group{margin-bottom:1.1rem}
+.group .cat{color:var(--muted);font-size:.8rem;margin:0 0 .3rem}
+.empty{border:1px dashed var(--line);border-radius:12px;padding:2.5rem 1.5rem;text-align:center;color:var(--muted)}
+.empty strong{display:block;color:var(--ink);font:700 1.25rem var(--display);margin-bottom:.3rem}
+
+/* apps */
+#apps{margin-top:3.5rem;padding-top:2rem;border-top:1px solid var(--line)}
+#apps>h2{font:800 clamp(1.9rem,4vw,2.8rem)/1 var(--display);letter-spacing:-.025em;margin:0 0 .4rem}
+#apps>p{color:var(--muted);margin:0 0 1.5rem}
+.cat-block{margin-bottom:1.6rem}
+.cat-block h3{font:700 1.02rem var(--display);margin:0 0 .55rem}
+.cat-block h3 small{font:400 .8rem var(--mono);color:var(--muted);margin-left:.4rem}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem}
+.chips li{margin:0}
+.chip{display:inline-block;font:400 .83rem/1 var(--mono);padding:.42rem .65rem;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);text-decoration:none}
+a.chip:hover{border-color:var(--accent);color:var(--accent)}
+
+footer{max-width:74rem;margin:0 auto;padding:1.5rem clamp(1rem,4vw,2.5rem) 3rem;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;justify-content:space-between}
+.err{max-width:44rem;margin:2rem auto;padding:1.25rem 1.4rem;border:1px solid var(--accent);border-radius:12px;background:var(--panel)}
+.err h2{margin:0 0 .4rem;font:700 1.2rem var(--display)}
+.err code{font-family:var(--mono);background:var(--accent-soft);padding:.1rem .35rem;border-radius:4px}
+[hidden]{display:none!important}
+
+@media (max-width:52rem){
+  header.hero{grid-template-columns:1fr}
+  .shell{grid-template-columns:minmax(0,1fr);gap:1rem}
+  nav.tools{min-width:0}
+  nav.tools{position:static}
+  nav.tools h2{display:none}
+  nav.tools ul{display:flex;overflow-x:auto;gap:.4rem;padding-bottom:.4rem;margin:0}
+  nav.tools a{border:1px solid var(--line);border-left-width:1px;white-space:nowrap;background:var(--panel)}
+  nav.tools a[aria-current=true]{border-color:var(--accent)}
+  .count{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hero">
+  <h1>Every key, <span>every tool.</span></h1>
+  <div>
+    <p><strong>A NixOS and Home Manager setup</strong> built around a Niri (or Hyprland) Wayland desktop, with Neovim, tmux and WezTerm for the terminal. This page lists the keybindings and installed apps, pulled straight from the config files.</p>
+    <div class="links">
+      <a class="btn primary" id="repo-link" href="https://github.com/crayonnova/dotfiles">View the repo</a>
+      <a class="btn" href="#apps">Jump to apps</a>
+    </div>
+  </div>
+</header>
+
+<div class="bar" role="search">
+  <div class="bar-in">
+    <div class="search">
+      <label for="q" class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search keybindings</label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search keys or actions across all tools">
+      <kbd aria-hidden="true">/</kbd>
+    </div>
+    <div class="count" id="count" aria-live="polite"></div>
+  </div>
+</div>
+
+<div class="shell">
+  <nav class="tools" aria-label="Tools">
+    <h2>Keybindings</h2>
+    <ul id="tool-nav"></ul>
+    <h2>Installed</h2>
+    <ul><li><a href="#apps" id="apps-link">Apps</a></li></ul>
+  </nav>
+  <main id="main" tabindex="-1">
+    <div id="status" role="status">Loading…</div>
+    <section id="panel" aria-live="polite"></section>
+    <section id="apps" hidden>
+      <h2>Apps</h2>
+      <p>Packages installed by Home Manager, grouped by what they do.</p>
+      <div id="apps-body"></div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <span id="gen"></span>
+  <span>Built from the config by <code>site/build.py</code>.</span>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(id){return document.getElementById(id)};
+  var data = null, current = null, query = '';
+
+  function el(tag, cls, text){
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function ghUrl(path){ return data.repo.replace(/\/$/,'') + '/blob/main/' + path; }
+
+  /* "Mod+Shift+H", "Ctrl+b c", "Mod+H / Mod+Left", "Mod++" -> nodes */
+  function renderKeys(keys){
+    var wrap = el('span','keys');
+    var steps = String(keys).replace(/\+\+/g,'+').split(/\s+/).filter(Boolean);
+    steps.forEach(function(step, i){
+      if (step === '/' || step === 'or' || step === ',') { wrap.appendChild(el('span','sep', step === '/' ? 'or' : step)); return; }
+      if (i > 0 && !/^(\/|or|,)$/.test(steps[i-1])) wrap.appendChild(el('span','sep','then'));
+      step.split('+').forEach(function(k, j){
+        if (j > 0) wrap.appendChild(el('span','plus','+'));
+        wrap.appendChild(el('kbd', null, k === '' ? '+' : k));
+      });
+    });
+    wrap.setAttribute('aria-label', keys);
+    return wrap;
+  }
+
+  function bindItem(b){
+    var li = el('li','bind');
+    li.appendChild(renderKeys(b.keys));
+    li.appendChild(el('span','act', b.action));
+    return li;
+  }
+
+  function groupCard(g, binds, tag){
+    var s = el('section','group');
+    s.appendChild(el(tag || 'h3', null, g.category));
+    var ul = el('ul','binds');
+    binds.forEach(function(b){ ul.appendChild(bindItem(b)); });
+    s.appendChild(ul);
+    return s;
+  }
+
+  function countBinds(t){ return t.groups.reduce(function(n,g){return n + g.binds.length},0); }
+
+  function buildNav(){
+    var ul = $('tool-nav'); ul.textContent = '';
+    data.keybindings.forEach(function(t){
+      var li = el('li'), a = el('a');
+      a.href = '#' + t.id; a.dataset.id = t.id;
+      a.appendChild(el('span', null, t.tool));
+      a.appendChild(el('small', null, String(countBinds(t))));
+      li.appendChild(a); ul.appendChild(li);
+    });
+  }
+  function markNav(){
+    var links = document.querySelectorAll('#tool-nav a');
+    for (var i=0;i<links.length;i++){
+      var on = !query && links[i].dataset.id === current;
+      if (on) links[i].setAttribute('aria-current','true'); else links[i].removeAttribute('aria-current');
+    }
+  }
+
+  function renderTool(t){
+    var p = $('panel'); p.textContent = '';
+    var head = el('div','tool-head');
+    head.appendChild(el('h2', null, t.tool));
+    if (t.note) head.appendChild(el('p','note', t.note));
+    if (t.source){
+      var a = el('a','src', t.source); a.href = ghUrl(t.source);
+      a.rel = 'noopener'; a.title = 'View source on GitHub';
+      head.appendChild(a);
+    }
+    p.appendChild(head);
+    var groups = el('div','groups');
+    t.groups.forEach(function(g){ groups.appendChild(groupCard(g, g.binds)); });
+    p.appendChild(groups);
+    $('count').textContent = countBinds(t) + ' bindings';
+  }
+
+  function renderSearch(q){
+    var p = $('panel'); p.textContent = '';
+    var terms = q.toLowerCase().split(/\s+/).filter(Boolean), total = 0;
+    function hit(b){
+      var hay = (b.keys + ' ' + b.action).toLowerCase();
+      var hayNoPlus = hay.replace(/\+/g,' ');
+      return terms.every(function(t){ return hay.indexOf(t) > -1 || hayNoPlus.indexOf(t) > -1; });
+    }
+    data.keybindings.forEach(function(t){
+      var block = el('div','result-block'), groups = el('div','groups'), n = 0;
+      t.groups.forEach(function(g){
+        var m = g.binds.filter(hit);
+        if (m.length){ n += m.length; groups.appendChild(groupCard(g, m, 'h4')); }
+      });
+      if (!n) return;
+      total += n;
+      var h = el('h2','result-tool'), a = el('a', null, t.tool);
+      a.href = '#' + t.id; h.appendChild(a);
+      h.appendChild(el('small', null, n + (n === 1 ? ' match' : ' matches')));
+      block.appendChild(h); block.appendChild(groups); p.appendChild(block);
+    });
+    if (!total){
+      var e = el('div','empty');
+      e.appendChild(el('strong', null, 'No bindings match “' + q + '”'));
+      e.appendChild(el('span', null, 'Try a key name like “Shift”, or an action word like “split”. Press Esc to clear.'));
+      p.appendChild(e);
+    }
+    $('count').textContent = total + (total === 1 ? ' match' : ' matches');
+  }
+
+  function renderApps(){
+    var body = $('apps-body'); body.textContent = '';
+    (data.apps || []).forEach(function(c){
+      var d = el('div','cat-block'), h = el('h3', null, c.category);
+      h.appendChild(el('small', null, String(c.items.length)));
+      d.appendChild(h);
+      var ul = el('ul','chips');
+      c.items.forEach(function(it){
+        var li = el('li'), chip;
+        if (it.source){ chip = el('a','chip', it.name); chip.href = ghUrl(it.source); chip.title = it.source; chip.rel = 'noopener'; }
+        else chip = el('span','chip', it.name);
+        li.appendChild(chip); ul.appendChild(li);
+      });
+      d.appendChild(ul); body.appendChild(d);
+    });
+    $('apps').hidden = !(data.apps && data.apps.length);
+  }
+
+  function render(){
+    if (query) renderSearch(query);
+    else {
+      var t = data.keybindings.filter(function(x){return x.id === current})[0] || data.keybindings[0];
+      current = t.id; renderTool(t);
+    }
+    markNav();
+  }
+
+  function fromHash(){
+    var h = decodeURIComponent(location.hash.slice(1));
+    if (h === 'apps') return;
+    if (h && data.keybindings.some(function(t){return t.id === h})){
+      current = h;
+      if (query){ query = ''; $('q').value = ''; }
+    } else if (!current) current = data.keybindings[0] && data.keybindings[0].id;
+    render();
+  }
+
+  function init(d){
+    data = d;
+    if (d.repo) $('repo-link').href = d.repo;
+    $('status').hidden = true;
+    var stamp = d.generated ? new Date(d.generated) : null;
+    $('gen').textContent = 'Generated ' + (stamp && !isNaN(stamp) ? stamp.toISOString().replace('T',' ').slice(0,16) + ' UTC' : 'at an unknown time');
+    buildNav(); renderApps();
+    if (!data.keybindings || !data.keybindings.length){ $('panel').appendChild(el('p', null, 'No keybindings found in data.json.')); return; }
+    fromHash();
+    if (location.hash === '#apps') $('apps').scrollIntoView();
+  }
+
+  function fail(err){
+    var s = $('status'); s.textContent = ''; s.hidden = false;
+    var box = el('div','err');
+    box.appendChild(el('h2', null, 'Could not load the cheatsheet data'));
+    var p = el('p'); p.appendChild(document.createTextNode('data.json is missing or unreadable. Generate it by running '));
+    p.appendChild(el('code', null, 'python3 site/build.py'));
+    p.appendChild(document.createTextNode(' from the repo root, then reload. If you opened this file directly, serve the folder over HTTP instead, for example '));
+    p.appendChild(el('code', null, 'python3 -m http.server -d site'));
+    p.appendChild(document.createTextNode('.'));
+    box.appendChild(p);
+    box.appendChild(el('p', null, 'Details: ' + (err && err.message ? err.message : err)));
+    s.appendChild(box);
+    $('q').disabled = true;
+  }
+
+  var q = $('q');
+  q.addEventListener('input', function(){
+    query = q.value.trim();
+    if (data) render();
+  });
+  window.addEventListener('hashchange', function(){ if (data) fromHash(); });
+  document.addEventListener('keydown', function(e){
+    var tag = (e.target.tagName || '').toLowerCase();
+    if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && tag !== 'input' && tag !== 'textarea'){
+      e.preventDefault(); q.focus(); q.select();
+    } else if (e.key === 'Escape' && (q.value || document.activeElement === q)){
+      q.value = ''; query = ''; if (data) render(); q.blur();
+    }
+  });
+
+  fetch('data.json', {cache:'no-cache'})
+    .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(init)
+    .catch(fail);
+})();
+</script>
+</body>
+</html>

@@ -11,6 +11,20 @@
       ],
       "enabled": true,
       "type": "local"
+    },
+    "servers": {
+      "browse": {
+        "type": "local",
+        "command": [
+          "/home/nova/.local/bin/browse",
+          "mcp"
+        ],
+        "cwd": "/home/nova",
+        "pool": true,
+        "environment": {
+          "OPENCODE_BROWSER_RUNTIME": "auto-update"
+        }
+      }
     }
   },
   "plugin": [

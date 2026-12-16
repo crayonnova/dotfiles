@@ -28,7 +28,6 @@
 
       nixd
       biome
-      # aider-chat-full
       # System Utilities
       fastfetch
       fzf
@@ -58,7 +57,7 @@
       with pkgs;
       [
         xwayland-satellite
-        cosmic-wallpapers
+        # cosmic-wallpapers
         gnome-control-center
         nautilus
         papirus-icon-theme

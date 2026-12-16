@@ -36,25 +36,13 @@
           setsid -f kitty --class dotfiles -- tmux new -As dotfiles -c ~/dotfiles nvim >/dev/null 2>&1
         fi
       }
-
-      ai() {
-        if [[ $# -eq 0 ]]; then
-          echo "Usage: ai <description>" >&2
-          return 1
-        fi
-        local result
-        result=$(${config.home.homeDirectory}/dotfiles/scripts/ai-cmd "$@") || return 1
-        local edited
-        read -e -i "$result" -p "$ " edited < /dev/tty
-        if [[ -n "$edited" ]]; then
-          history -s "$edited"
-          eval "$edited"
-        fi
-      }
     '';
   };
 
-  programs.npm.enable = true;
+  # programs.npm intentionally not enabled: it writes a read-only ~/.npmrc
+  # containing `prefix`, which npm rejects as project config whenever cwd is
+  # $HOME. nodejs comes from modules/base/packages.nix instead; the npm user
+  # config lives at ~/.config/npm/npmrc (see modules/base/cli-tools.nix).
 
   programs.carapace = {
     enable = true;
@@ -64,6 +52,10 @@
   programs.atuin = {
     enable = true;
     enableBashIntegration = true;
+  };
+
+  home.file.".config/atuin/config.toml" = {
+    source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/stow/atuin/.config/atuin/config.toml";
   };
 
   programs.zoxide = {
@@ -109,7 +101,7 @@
     lpkgs = "bash ${config.home.homeDirectory}/dotfiles/scripts/hm-outdated.sh";
 
     # Home-manager
-    hh = "home-manager switch --flake .";
+    hh = "nh home switch .";
     hhr = "home-manager switch --flake . && gnome-session-quit --logout";
 
     #NixOS configuration
@@ -117,7 +109,6 @@
     seflake = "cd /etc/nixos && sudoedit /etc/nixos/flake.nix";
     osbuild = "cd /etc/nixos && sudo nixos-rebuild switch --flake .";
 
-    kilo = "npx -y --package @kilocode/cli@7.1.2 kilo";
     nvim-fresh = "rm -rf ~/.local/share/nvim/lazy ~/.local/share/nvim/site ~/.cache/nvim && nvim";
 
     # projects
@@ -126,6 +117,5 @@
     # monkeytype
     monkeytype = "smassh";
 
-    ocd = "claude --dangerously-skip-permissions";
   };
 }

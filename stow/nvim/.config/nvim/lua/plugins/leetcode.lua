@@ -29,10 +29,10 @@ return {
             -- Opencode integration
             map(
               "<leader>O",
-              "lua require('opencode').ask('@leetcode problem: ', { submit = true })",
+              "lua require('opencode').ask('@leetcode problem: ')",
               "Ask opencode about problem"
             )
-            map("<leader>T", "lua require('opencode').toggle()", "Toggle opencode chat")
+            map("<leader>T", "lua require('snacks.terminal').toggle('opencode', { win = { position = 'right', enter = false } })", "Toggle opencode chat")
             vim.keymap.set("x", "<leader>o", function()
               return require("opencode").operator("@leetcode code: ")
             end, { buffer = true, expr = true, desc = "Add selection to opencode" })

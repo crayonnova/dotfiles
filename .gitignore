@@ -4,3 +4,5 @@
 .claude
 !stow/claude-code/.claude/
 .aider*
+graphify-out/
+site/data.json

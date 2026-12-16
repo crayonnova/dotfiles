@@ -28,5 +28,16 @@ key = "Back"
 mods = "Control"
 chars = "\u0017"
 
+# Pass ctrl+shift+b through to herdr (toggle_sidebar) instead of alacritty's SearchBackward
+[[keyboard.bindings]]
+key = "B"
+mods = "Control|Shift"
+action = "ReceiveChar"
+
 [selection]
 semantic_escape_chars = ",│`|:\"' ()[]{}<>—"
+
+[[keyboard.bindings]]
+key = "Return"
+mods = "Shift"
+chars = "\u001B\r"

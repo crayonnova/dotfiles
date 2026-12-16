@@ -29,10 +29,12 @@ stow/               # Raw dotfiles, mirroring ~/ paths for Home Manager symlinks
 |---|---|
 | `desktop` | Wayland/Niri, terminals, Noctalia bar, WezTerm, cursor |
 | `devtools` | Dev language toolchains + LSPs |
-| `software` | Spotify, Chrome, Obsidian, Brave, Discord, Steam, OpenCode, claude-code |
+| `software` | Spotify, Chrome, Obsidian, Brave, Discord, Steam |
+| `codingAgents` | claude-code, OpenCode, fabric-ai, ollama, graphify, `ocd`/`kilo` aliases |
 | `fonts` | JetBrains Mono Nerd, Cascadia Code, Inter, Noto |
+| `hyprland` | Hyprland config symlink (the compositor itself comes from NixOS) |
 
-`profiles/desktop.nix` sets all four to `true`. `profiles/cli-dev.nix` sets only `devtools` and `fonts`.
+`profiles/desktop.nix` sets all of them to `true`. `profiles/cli-dev.nix` sets only `devtools`, `fonts` and `codingAgents`.
 
 ## Module map
 
@@ -44,12 +46,14 @@ modules/base/
 modules/features/
   desktop.nix      # WezTerm; optional software packages (Spotify, browsers, etc.)
   dev-tools.nix    # Dev tools
+  coding-agents.nix # AI coding agents (claude-code, opencode, fabric, ollama, graphify)
   fonts.nix        # Font packages
   noctalia.nix     # Noctalia bar (noctalia-flake homeModule + stow/noctalia symlink)
 modules/system/
   codespace.nix    # Codespaces-specific overrides
 modules/wayland/
   default.nix      # Niri homeModule import + niri config symlink
+  hyprland.nix     # Hyprland config symlink, gated on features.hyprland
   packages.nix     # Wayland packages: terminals (alacritty/kitty/ghostty), fuzzel,
                    # swaylock/swayidle/swaybg, mako, grim/slurp, wl-clipboard
 ```
@@ -66,6 +70,7 @@ modules/wayland/
 | `kitty/` | `~/.config/kitty/` |
 | `fuzzel/` | `~/.config/fuzzel/` |
 | `niri/` | `~/.config/niri/` |
+| `hypr/` | `~/.config/hypr/` |
 | `noctalia/` | `~/.config/noctalia/` |
 | `starship/` | `~/.config/starship/` |
 | `opencode/` | `~/.config/opencode/` |
@@ -78,7 +83,7 @@ Home Manager links these via `mkOutOfStoreSymlink` so edits in `stow/` take effe
 - `nixpkgs` — nixos-unstable
 - `home-manager` — follows nixpkgs
 - `niri` — sodiboo/niri-flake
-- `noctalia` — noctalia-dev/noctalia-shell
+- `noctalia` — noctalia-dev/noctalia (v5+; must not follow nixpkgs, or the cachix cache misses)
 
 ## Apply config
 
@@ -90,3 +95,13 @@ home-manager switch --flake .#nova@nixos
 # Or with nh
 nh home switch .
 ```
+
+## graphify
+
+This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
+
+Rules:
+- For codebase questions, first run `graphify query "<question>"` when graphify-out/graph.json exists. Use `graphify path "<A>" "<B>"` for relationships and `graphify explain "<concept>"` for focused concepts. These return a scoped subgraph, usually much smaller than GRAPH_REPORT.md or raw grep output.
+- If graphify-out/wiki/index.md exists, use it for broad navigation instead of raw source browsing.
+- Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
+- After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).

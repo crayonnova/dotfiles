@@ -3,9 +3,17 @@
     "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"
   },
   "model": "opus",
+  "workflowKeywordTriggerEnabled": false,
+  "statusLine": {
+    "type": "command",
+    "command": "bash \"/home/nova/.claude/plugins/cache/ponytail/ponytail/4.7.0/hooks/ponytail-statusline.sh\""
+  },
   "enabledPlugins": {
     "lua-lsp@claude-plugins-official": true,
-    "understand-anything@understand-anything": true
+    "understand-anything@understand-anything": true,
+    "typesafe@typesafe-ai": true,
+    "ponytail@ponytail": true,
+    "rust-analyzer-lsp@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "understand-anything": {
@@ -19,10 +27,38 @@
         "source": "github",
         "repo": "DietrichGebert/ponytail"
       }
+    },
+    "obsidian-skills": {
+      "source": {
+        "source": "git",
+        "url": "git@github.com:kepano/obsidian-skills.git"
+      }
+    },
+    "typesafe-ai": {
+      "source": {
+        "source": "github",
+        "repo": "typesafe-ai/skills"
+      }
+    },
+    "lightpanda": {
+      "source": {
+        "source": "github",
+        "repo": "lightpanda-io/agent-skill"
+      }
     }
   },
   "effortLevel": "medium",
   "advisorModel": "opus",
+  "awaySummaryEnabled": false,
+  "tui": "fullscreen",
+  "voice": {
+    "enabled": true,
+    "mode": "hold"
+  },
+  "timeFormat": "auto",
   "skipDangerousModePermissionPrompt": true,
-  "theme": "dark"
+  "theme": "dark",
+  "idleCompaction": true,
+  "switchModelsOnFlag": true,
+  "voiceEnabled": true
 }

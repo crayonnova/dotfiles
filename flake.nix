@@ -1,6 +1,21 @@
 {
   description = "Home Manager configurations";
 
+  # noctalia ships prebuilt binaries; without these the C++ shell builds locally.
+  # handy-computer: prebuilt Handy from upstream CI; only hits with upstream's exact nixpkgs pin (see inputs.handy).
+  nixConfig = {
+    extra-substituters = [
+      "https://noctalia.cachix.org"
+      "https://handy-computer.cachix.org"
+      "https://crayonnova.cachix.org"
+    ];
+    extra-trusted-public-keys = [
+      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+      "handy-computer.cachix.org-1:Sihzctn6DC0CJM5QeL+9nBEL3CL8c33m777C+eIv748="
+      "crayonnova.cachix.org-1:UwQPn5wkMRgL8MQiusH8z9sFyI9SdeA9qQNEygXSUeY="
+    ];
+  };
+
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     home-manager = {
@@ -11,10 +26,23 @@
       url = "github:sodiboo/niri-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # v5+. Deliberately does NOT follow nixpkgs: overriding inputs changes the
+    # derivation hash and misses the upstream cachix cache.
     noctalia = {
-      url = "github:noctalia-dev/noctalia/legacy-v4";
+      url = "github:noctalia-dev/noctalia";
+    };
+    little-coder = {
+      url = "github:crayonnova/little-coder";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Pinned to upstream's locked nixpkgs (46db2e0) so the handy-computer cachix
+    # cache matches our derivation hash. Newer nixpkgs drops x86_64-darwin, which breaks eval.
+    handy = {
+      url = "github:cjpais/Handy";
+      inputs.nixpkgs.url = "github:NixOS/nixpkgs/46db2e09e1d3f113a13c0d7b81e2f221c63b8ce9";
+    };
+    # OpenCode (Rune) desktop. No nixpkgs follows: its crayonnova cachix only hits with its own pin.
+    opencode-rune.url = "github:crayonnova/opencode-rune";
   };
 
   outputs =
@@ -33,13 +61,13 @@
               allowUnfree = true;
               permittedInsecurePackages = [
                 "electron-39.8.10"
-                "pnpm-10.29.2"
               ];
             };
           };
           extraSpecialArgs = { inherit inputs; };
           modules = [
             ./home.nix
+            inputs.little-coder.homeModules.default
           ]
           ++ modules;
         };

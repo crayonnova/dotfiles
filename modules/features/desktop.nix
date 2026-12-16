@@ -2,6 +2,7 @@
   lib,
   config,
   pkgs,
+  inputs,
   ...
 }:
 {
@@ -16,6 +17,8 @@
       enable = true;
       enableBashIntegration = false;
     };
+
+    programs.yt-dlp.enable = true;
 
     home.file.".wezterm.lua" = lib.mkIf config.programs.wezterm.enable {
       source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/stow/wezterm/.wezterm.lua";
@@ -45,7 +48,19 @@
         bandwhich
         vencord
         discord
+        authenticator
+        ffmpeg
+        slurp
+        wf-recorder
         # handbrake - TODO: ffmpeg error
+        blanket
+        gnome-sound-recorder
+        rustdesk
+        wtype
+      ]
+      ++ [
+        inputs.handy.packages.${pkgs.stdenv.hostPlatform.system}.default
+        inputs.opencode-rune.packages.${pkgs.stdenv.hostPlatform.system}.default
       ]
     );
 
@@ -61,28 +76,13 @@
       enable = config.myconfig.features.software;
     };
 
-    programs.qutebrowser = {
+    programs.obs-studio = {
       enable = config.myconfig.features.software;
+      plugins = [ pkgs.obs-studio-plugins.obs-backgroundremoval ];
     };
 
     programs.vesktop = {
       enable = config.myconfig.features.software;
-    };
-
-    programs.opencode = {
-      enable = config.myconfig.features.software;
-    };
-
-    home.file.".config/opencode/opencode.json" = lib.mkIf config.programs.opencode.enable {
-      source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/stow/opencode/.config/opencode/opencode.json";
-    };
-
-    programs.claude-code = {
-      enable = config.myconfig.features.software;
-    };
-
-    home.file.".claude/settings.json" = lib.mkIf config.programs.claude-code.enable {
-      source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/stow/claude-code/.claude/settings.json";
     };
   };
 }

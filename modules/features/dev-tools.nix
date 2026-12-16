@@ -24,6 +24,7 @@
         imagemagick
         rust-analyzer
         lua-language-server
+        vscode-js-debug
         (writeShellScriptBin "codelldb" ''
           exec ${vscode-extensions.vadimcn.vscode-lldb}/share/vscode/extensions/vadimcn.vscode-lldb/adapter/codelldb "$@"
         '')
@@ -97,12 +98,35 @@
       enable = true;
     };
 
-    programs.fabric-ai = {
+    programs.dbeaver.enable = true;
+
+    programs.herdr.enable = true;
+
+    # Herdr / herdr-app may rewrite config files atomically via temp file + rename
+    # in the resolved directory. Link straight to the dotfiles copies so writes
+    # don't land in the read-only Nix store.
+    home.activation.herdrConfigLink = lib.hm.dag.entryAfter [ "writeBoundary" "linkGeneration" ] ''
+      run mkdir -p "${config.home.homeDirectory}/.config/herdr" "${config.home.homeDirectory}/.config/herdr-app"
+      run ln -sfn \
+        "${config.home.homeDirectory}/dotfiles/stow/herdr/.config/herdr/config.toml" \
+        "${config.home.homeDirectory}/.config/herdr/config.toml"
+      run ln -sfn \
+        "${config.home.homeDirectory}/dotfiles/stow/herdr/.config/herdr-app/settings.json" \
+        "${config.home.homeDirectory}/.config/herdr-app/settings.json"
+      run ln -sfn \
+        "${config.home.homeDirectory}/dotfiles/stow/herdr/.config/herdr-app/keys.json" \
+        "${config.home.homeDirectory}/.config/herdr-app/keys.json"
+    '';
+
+    programs.yazi = {
       enable = true;
       enableBashIntegration = true;
+      shellWrapperName = "y";
     };
 
-    programs.dbeaver.enable = true;
+    home.file.".config/yazi" = {
+      source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/stow/yazi/.config/yazi";
+    };
 
     home.file.".config/.bunfig.toml" = {
       source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/stow/bun/.config/.bunfig.toml";
@@ -110,9 +134,13 @@
 
     home.packages = with pkgs; [
       vscode-extensions.vadimcn.vscode-lldb
-      ollama
       awscli2
       cloudflared
+      navi
+      tldr
+      nix-output-monitor
+      whois
+      herdr-desktop
     ];
 
     home.sessionVariables = {

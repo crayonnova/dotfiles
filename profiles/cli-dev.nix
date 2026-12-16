@@ -5,5 +5,6 @@
     desktop = false;
     software = false;
     fonts = true;
+    codingAgents = true;
   };
 }

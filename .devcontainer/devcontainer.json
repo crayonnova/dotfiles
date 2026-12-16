@@ -15,6 +15,7 @@
       ],
       "settings": {
         "terminal.integrated.defaultProfile.linux": "bash",
+        "terminal.integrated.fontFamily": "'JetBrainsMono Nerd Font Mono', 'JetBrainsMono Nerd Font', monospace",
         "terminal.integrated.defaultLocation": "editor",
         "workbench.panel.defaultLocation": "bottom",
         "workbench.activityBar.location": "hidden",

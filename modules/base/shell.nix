@@ -33,7 +33,11 @@
         if [ -n "$id" ]; then
           niri msg action focus-window --id "$id"
         else
-          setsid -f kitty --class dotfiles -- tmux new -As dotfiles -c ~/dotfiles nvim >/dev/null 2>&1
+          if ! tmux has -t dotfiles 2>/dev/null; then
+            tmux new -ds dotfiles -n dotfiles -c ~/dotfiles nvim
+            tmux neww -d -t dotfiles: -n nixos -c /etc/nixos nvim
+          fi
+          setsid -f kitty --class dotfiles -- tmux attach -t dotfiles >/dev/null 2>&1
         fi
       }
     '';
@@ -105,9 +109,7 @@
     hhr = "home-manager switch --flake . && gnome-session-quit --logout";
 
     #NixOS configuration
-    seconfig = "cd /etc/nixos && sudoedit /etc/nixos/configuration.nix";
-    seflake = "cd /etc/nixos && sudoedit /etc/nixos/flake.nix";
-    osbuild = "cd /etc/nixos && sudo nixos-rebuild switch --flake .";
+    hhs = "nh os switch /etc/nixos";
 
     nvim-fresh = "rm -rf ~/.local/share/nvim/lazy ~/.local/share/nvim/site ~/.cache/nvim && nvim";
 
